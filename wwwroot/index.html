@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <base href="./">
+    <link rel="icon" href="data:,">
+    <title>Xui · .NET WebAssembly</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f4f5f7; color: #273142; font: 12px system-ui, sans-serif; }
+        body { display: flex; flex-direction: column; }
+        #xui-canvas { display: block; width: 100%; flex: 1; min-height: 0; outline: none; touch-action: none; }
+        #loading { position: absolute; top: 45%; left: 10%; right: 10%; white-space: pre-wrap; text-align: center; }
+    </style>
+</head>
+<body>
+    <canvas id="xui-canvas" tabindex="0" aria-label="Xui mobile emulator"></canvas>
+    <div id="loading" role="status">Starting the .NET runtime and loading Inter fonts…</div>
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script type="module">
+        import { showError } from './xui-browser.js';
+        Blazor.start().catch(showError);
+    </script>
+</body>
+</html>

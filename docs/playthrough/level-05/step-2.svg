@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 446" width="600" height="446" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fbfdff"/>
+<g stroke="#d6e6f5" stroke-width="1">
+<line x1="0" y1="0" x2="0" y2="446"/>
+<line x1="24" y1="0" x2="24" y2="446"/>
+<line x1="48" y1="0" x2="48" y2="446"/>
+<line x1="72" y1="0" x2="72" y2="446"/>
+<line x1="96" y1="0" x2="96" y2="446"/>
+<line x1="120" y1="0" x2="120" y2="446"/>
+<line x1="144" y1="0" x2="144" y2="446"/>
+<line x1="168" y1="0" x2="168" y2="446"/>
+<line x1="192" y1="0" x2="192" y2="446"/>
+<line x1="216" y1="0" x2="216" y2="446"/>
+<line x1="240" y1="0" x2="240" y2="446"/>
+<line x1="264" y1="0" x2="264" y2="446"/>
+<line x1="288" y1="0" x2="288" y2="446"/>
+<line x1="312" y1="0" x2="312" y2="446"/>
+<line x1="336" y1="0" x2="336" y2="446"/>
+<line x1="360" y1="0" x2="360" y2="446"/>
+<line x1="384" y1="0" x2="384" y2="446"/>
+<line x1="408" y1="0" x2="408" y2="446"/>
+<line x1="432" y1="0" x2="432" y2="446"/>
+<line x1="456" y1="0" x2="456" y2="446"/>
+<line x1="480" y1="0" x2="480" y2="446"/>
+<line x1="504" y1="0" x2="504" y2="446"/>
+<line x1="528" y1="0" x2="528" y2="446"/>
+<line x1="552" y1="0" x2="552" y2="446"/>
+<line x1="576" y1="0" x2="576" y2="446"/>
+<line x1="600" y1="0" x2="600" y2="446"/>
+<line x1="0" y1="0" x2="600" y2="0"/>
+<line x1="0" y1="24" x2="600" y2="24"/>
+<line x1="0" y1="48" x2="600" y2="48"/>
+<line x1="0" y1="72" x2="600" y2="72"/>
+<line x1="0" y1="96" x2="600" y2="96"/>
+<line x1="0" y1="120" x2="600" y2="120"/>
+<line x1="0" y1="144" x2="600" y2="144"/>
+<line x1="0" y1="168" x2="600" y2="168"/>
+<line x1="0" y1="192" x2="600" y2="192"/>
+<line x1="0" y1="216" x2="600" y2="216"/>
+<line x1="0" y1="240" x2="600" y2="240"/>
+<line x1="0" y1="264" x2="600" y2="264"/>
+<line x1="0" y1="288" x2="600" y2="288"/>
+<line x1="0" y1="312" x2="600" y2="312"/>
+<line x1="0" y1="336" x2="600" y2="336"/>
+<line x1="0" y1="360" x2="600" y2="360"/>
+<line x1="0" y1="384" x2="600" y2="384"/>
+<line x1="0" y1="408" x2="600" y2="408"/>
+<line x1="0" y1="432" x2="600" y2="432"/>
+</g>
+<g stroke="#1b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</g>
+<g stroke="#1b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round">
+<line x1="104" y1="272" x2="104" y2="199.2"/>
+<line x1="104" y1="176.8" x2="104" y2="104"/>
+<polyline points="70.4,199.2 137.6,199.2"/>
+<polyline points="86.08,176.8 121.92,176.8" stroke-width="6"/>
+</g>
+<text x="157.2" y="204.2" text-anchor="middle" font-size="16" fill="#1b2a3a">+</text>
+<text x="157.2" y="181.8" text-anchor="middle" font-size="16" fill="#1b2a3a">&#8211;</text>
+<g stroke="#1b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round">
+<line x1="300" y1="104" x2="300" y2="148.8"/>
+<line x1="300" y1="227.2" x2="300" y2="272"/>
+<circle cx="300" cy="188" r="39.2" fill="#ffffff"/>
+<line x1="272.28" y1="160.28" x2="327.72" y2="215.72"/><line x1="272.28" y1="215.72" x2="327.72" y2="160.28"/>
+</g>
+<g stroke="#1b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round">
+<line x1="496" y1="104" x2="496" y2="148.8"/>
+<line x1="496" y1="227.2" x2="496" y2="272"/>
+<circle cx="496" cy="188" r="39.2" fill="#ffffff"/>
+<line x1="468.28" y1="160.28" x2="523.72" y2="215.72"/><line x1="468.28" y1="215.72" x2="523.72" y2="160.28"/>
+</g>
+<circle cx="104" cy="104" r="3.5" fill="#1b2a3a"/>
+<circle cx="300" cy="104" r="3.5" fill="#1b2a3a"/>
+<circle cx="496" cy="104" r="3.5" fill="#1b2a3a"/>
+<circle cx="104" cy="272" r="3.5" fill="#1b2a3a"/>
+<circle cx="300" cy="272" r="3.5" fill="#1b2a3a"/>
+<circle cx="496" cy="272" r="3.5" fill="#1b2a3a"/>
+<path d="M478,390 A32,32 0 0 1 542,390" stroke="#e3e9ef" stroke-width="9" fill="none"/>
+<path d="M479.38,380.71 A32,32 0 0 1 489.7,365.26" stroke="#2e9e5b" stroke-width="9" fill="none"/>
+<line x1="510" y1="390" x2="478" y2="390" stroke="#1b2a3a" stroke-width="3" stroke-linecap="round"/>
+<text x="510" y="406" text-anchor="middle" font-size="12" fill="#7b8b9b">light meter</text>
+<text x="20" y="382" font-size="15" fill="#1b2a3a">Step 2: Place the second lamp</text>
+</svg>

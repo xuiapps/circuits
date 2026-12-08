@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Xui.Circuits" parent="android:style/Theme.Material.Light.NoActionBar">
+    <!-- Apply before the starting window is drawn, matching the runtime's status-bar setup. -->
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:windowTranslucentStatus">false</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:enforceStatusBarContrast">false</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+</resources>

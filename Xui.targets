@@ -1,0 +1,78 @@
+<Project>
+  <ItemGroup>
+    <!-- Removes some implicit MAUI global usings, that clash with Xui -->
+    <Using Remove="Microsoft.Maui" />
+    <Using Remove="Microsoft.Maui.Controls" />
+    <Using Remove="Microsoft.Maui.Controls.Hosting" />
+    <Using Remove="Microsoft.Maui.Devices" />
+    <Using Remove="Microsoft.Maui.Hosting" />
+    <Using Remove="Microsoft.Maui.Graphics" />
+    <Using Remove="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <PropertyGroup Condition="!($(TargetFramework.Contains('-'))) And '$(XuiDevEmulator)' == 'true' And $([MSBuild]::IsOSPlatform('OSX')) And !($(UsingMicrosoftNETSdkWebAssembly) == 'true')">
+    <DefineConstants>$(DefineConstants);EMULATOR;MACOS</DefineConstants>
+    <XuiEmulator>true</XuiEmulator>
+    <XuiMacOS>true</XuiMacOS>
+  </PropertyGroup>
+  <PropertyGroup Condition="!($(TargetFramework.Contains('-'))) And '$(XuiDevEmulator)' == 'true' And $([MSBuild]::IsOSPlatform('Windows')) And !($(UsingMicrosoftNETSdkWebAssembly) == 'true')">
+    <DefineConstants>$(DefineConstants);EMULATOR;WINDOWS</DefineConstants>
+    <XuiEmulator>true</XuiEmulator>
+    <XuiWindows>true</XuiWindows>
+  </PropertyGroup>
+  <PropertyGroup Condition="!($(TargetFramework.Contains('-'))) And !('$(XuiDevEmulator)' == 'true') And $([MSBuild]::IsOSPlatform('OSX')) And !($(UsingMicrosoftNETSdkWebAssembly) == 'true')">
+    <DefineConstants>$(DefineConstants);DESKTOP;MACOS</DefineConstants>
+    <XuiDesktop>true</XuiDesktop>
+    <XuiMacOS>true</XuiMacOS>
+  </PropertyGroup>
+  <PropertyGroup Condition="!($(TargetFramework.Contains('-'))) And !('$(XuiDevEmulator)' == 'true') And $([MSBuild]::IsOSPlatform('Windows')) And !($(UsingMicrosoftNETSdkWebAssembly) == 'true')">
+    <DefineConstants>$(DefineConstants);DESKTOP;WINDOWS</DefineConstants>
+    <XuiDesktop>true</XuiDesktop>
+    <XuiWindows>true</XuiWindows>
+  </PropertyGroup>
+  <PropertyGroup Condition=" $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' ">
+    <XuiIOS>true</XuiIOS>
+    <XuiMobile>true</XuiMobile>
+    <DefineConstants>$(DefineConstants);IOS;MOBILE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' ">
+    <XuiAndroid>true</XuiAndroid>
+    <XuiMobile>true</XuiMobile>
+    <DefineConstants>$(DefineConstants);ANDROID;MOBILE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" ($(UsingMicrosoftNETSdkWebAssembly) == 'true') And ('$(XuiDevEmulator)' == 'true') ">
+    <XuiEmulator>true</XuiEmulator>
+    <XuiBrowser>true</XuiBrowser>
+    <DefineConstants>$(DefineConstants);BROWSER;EMULATOR</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" ($(UsingMicrosoftNETSdkWebAssembly) == 'true') And !('$(XuiDevEmulator)' == 'true') ">
+    <XuiBrowser>true</XuiBrowser>
+    <DefineConstants>$(DefineConstants);BROWSER;</DefineConstants>
+  </PropertyGroup>
+  <!-- Debug builds on desktop get DevTools (named-pipe inspection + screenshot) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' And !($(TargetFramework.Contains('-'))) And !($(UsingMicrosoftNETSdkWebAssembly) == 'true')">
+    <XuiDevTools>true</XuiDevTools>
+    <DefineConstants>$(DefineConstants);DEVTOOLS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == '' And !($(UsingMicrosoftNETSdkWebAssembly) == 'true') ">
+    <Compile Remove="Platforms/**/*;Properties/**/*;wwwroot/**/*" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == '' And ($(UsingMicrosoftNETSdkWebAssembly) == 'true') ">
+    <Compile Remove="Platforms/**/*" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Add your PackageReferences here -->
+    <PackageReference Include="Xui.ToolKit.UI" Version="$(XuiVersion)" />
+    <!-- Core -->
+    <PackageReference Include="Xui.Core" Version="$(XuiVersion)" />
+    <PackageReference Include="Xui.Core.Fonts" Version="$(XuiVersion)" />
+    <!-- Middleware -->
+    <PackageReference Include="Xui.Middleware.Emulator" Version="$(XuiVersion)" Condition=" $(XuiEmulator) == 'true' " />
+    <PackageReference Include="Xui.Middleware.DevTools" Version="$(XuiVersion)" Condition=" $(XuiDevTools) == 'true' " />
+    <!-- Runtimes -->
+    <PackageReference Include="Xui.Runtime.Windows" Version="$(XuiVersion)" Condition=" $(XuiWindows) == 'true' " />
+    <PackageReference Include="Xui.Runtime.MacOS" Version="$(XuiVersion)" Condition=" $(XuiMacOS) == 'true' " />
+    <PackageReference Include="Xui.Runtime.IOS" Version="$(XuiVersion)" Condition=" $(XuiIOS) == 'true' " />
+    <PackageReference Include="Xui.Runtime.Android.Host" Version="$(XuiVersion)" Condition=" $(XuiAndroid) == 'true' " />
+    <PackageReference Include="Xui.Runtime.Browser" Version="$(XuiVersion)" Condition=" $(XuiBrowser) == 'true' " />
+  </ItemGroup>
+</Project>

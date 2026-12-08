@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <RootNamespace>Circuits</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationTitle>Xui Circuits</ApplicationTitle>
+    <ApplicationId>com.xuiapps.appcircuits</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <XuiVersion Condition="'$(XuiVersion)' == ''">0.0.347-alpha</XuiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.3" />
+    <PackageReference Include="Xui.Core.DI" Version="$(XuiVersion)" />
+  </ItemGroup>
+</Project>
