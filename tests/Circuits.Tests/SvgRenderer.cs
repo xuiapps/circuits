@@ -25,7 +25,7 @@ public static class SvgRenderer
         foreach (var wire in lv.Wires)
         {
             var (ax, ay) = N(wire.A); var (bx, by) = N(wire.B);
-            string pts = Math.Abs(ax - bx) > 1 && Math.Abs(ay - by) > 1 ? $"{F(ax)},{F(ay)} {F(bx)},{F(ay)} {F(bx)},{F(by)}" : $"{F(ax)},{F(ay)} {F(bx)},{F(by)}";
+            string pts = Math.Abs(ax - bx) > 1 && Math.Abs(ay - by) > 1 ? wire.VFirst ? $"{F(ax)},{F(ay)} {F(ax)},{F(by)} {F(bx)},{F(by)}" : $"{F(ax)},{F(ay)} {F(bx)},{F(ay)} {F(bx)},{F(by)}" : $"{F(ax)},{F(ay)} {F(bx)},{F(by)}";
             sb.AppendLine($"<polyline points=\"{pts}\"/>");
         }
         sb.AppendLine("</g>");

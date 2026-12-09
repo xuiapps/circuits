@@ -123,7 +123,7 @@ public sealed class GameView : View
     {
         var a = NodePos(w.A); var b = NodePos(w.B);
         var pts = new List<Point> { a };
-        if (Math.Abs(D(a.X) - D(b.X)) > 0.5 && Math.Abs(D(a.Y) - D(b.Y)) > 0.5) pts.Add(P(D(b.X), D(a.Y)));
+        if (Math.Abs(D(a.X) - D(b.X)) > 0.5 && Math.Abs(D(a.Y) - D(b.Y)) > 0.5) pts.Add(w.VFirst ? P(D(a.X), D(b.Y)) : P(D(b.X), D(a.Y)));
         pts.Add(b);
         return pts;
     }
@@ -273,7 +273,7 @@ public sealed class GameView : View
             case Mode.Wire:
             {
                 int to = NodeAt(curPos);
-                if (to >= 0 && to != wireFrom) ToggleWire(wireFrom, to);
+                if (to >= 0 && to != wireFrom) lv.ToggleWire(wireFrom, to);
                 break;
             }
             case Mode.Pending:
@@ -290,13 +290,6 @@ public sealed class GameView : View
             lv.Tools[dragPart.Kind] = lv.Tools.GetValueOrDefault(dragPart.Kind) + 1;
             dragPart = null;
         }
-    }
-
-    void ToggleWire(int a, int b)
-    {
-        int i = lv.Wires.FindIndex(w => (w.A == a && w.B == b) || (w.A == b && w.B == a));
-        if (i < 0) lv.Wires.Add(new Wire(a, b));
-        else if (!lv.Wires[i].Locked) lv.Wires.RemoveAt(i);
     }
 
     protected override void OnDeactivate()
@@ -541,6 +534,7 @@ public sealed class GameView : View
             g.SetLineDash(new NFloat[] { 5, 5 });
             Line(g, a, b);
             g.SetLineDash(ReadOnlySpan<NFloat>.Empty);
+            if (mode == Mode.Wire && pointer != null) return; // keep the wire being drawn visible
             // dashed placeholder box
             double hw = 0.8 * u, hh = 0.45 * u;
             var pts = new[] { (-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh) };

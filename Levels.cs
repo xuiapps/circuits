@@ -95,9 +95,10 @@ public static class Levels
 
     static LevelState Ladder(string title, string hint, int lamps)
     {
-        var lv = new LevelState { Title = title, Hint = hint, W = 10, H = 6, HasGauge = true };
-        int n1 = lv.Node(1.5, 1.5), n2 = lv.Node(5, 1.5), n3 = lv.Node(8.5, 1.5);
-        int n4 = lv.Node(1.5, 4.5), n5 = lv.Node(5, 4.5), n6 = lv.Node(8.5, 4.5);
+        // Staggered lamps: series and parallel wiring never have to cross a dot by accident.
+        var lv = new LevelState { Title = title, Hint = hint, W = 10, H = 7, HasGauge = true };
+        int n1 = lv.Node(1.5, 1), n2 = lv.Node(5, 1), n3 = lv.Node(8.5, 3.25);
+        int n4 = lv.Node(1.5, 5.5), n5 = lv.Node(5, 3.25), n6 = lv.Node(8.5, 5.5);
         lv.Slots.Add(new Slot(n4, n1, new Part(Kind.Battery), true));
         lv.Slots.Add(new Slot(n2, n5));
         lv.Slots.Add(new Slot(n3, n6));
