@@ -14,21 +14,21 @@
 
 ![Place the second lamp](level-06/step-2.svg)
 
-## Step 3: Join the tops of the lamps
+## Step 3: Battery plus to the first lamp
 
-![Join the tops of the lamps](level-06/step-3.svg)
+![Battery plus to the first lamp](level-06/step-3.svg)
 
-## Step 4: Join the top wire to the second lamp
+## Step 4: Continue the top wire to the second lamp
 
-![Join the top wire to the second lamp](level-06/step-4.svg)
+![Continue the top wire to the second lamp](level-06/step-4.svg)
 
-## Step 5: Join the bottoms of the lamps
+## Step 5: Battery minus along the bottom to the second lamp
 
-![Join the bottoms of the lamps](level-06/step-5.svg)
+![Battery minus along the bottom to the second lamp](level-06/step-5.svg)
 
-## Step 6: Bottom wire back to the battery – both shine fully
+## Step 6: Join the bottom of the first lamp – both shine fully
 
-![Bottom wire back to the battery – both shine fully](level-06/step-6.svg)
+![Join the bottom of the first lamp – both shine fully](level-06/step-6.svg)
 
 **Level solved!**
 

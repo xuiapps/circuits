@@ -28,6 +28,9 @@ public class PlaythroughTests
 
     static Step Wire(string text, int a, int b) => new(text, lv => lv.Wires.Add(new Wire(a, b)));
 
+    // Draws a wire the way the player does, so wires crossing a dot are split at it.
+    static Step Draw(string text, int a, int b) => new(text, lv => lv.ToggleWire(a, b));
+
     static Step Unwire(string text, int a, int b) => new(text, lv =>
         Assert.Equal(1, lv.Wires.RemoveAll(w => !w.Locked && ((w.A == a && w.B == b) || (w.A == b && w.B == a)))));
 
@@ -119,18 +122,18 @@ public class PlaythroughTests
     public void Level05_SeriesLamps() => Play(4,
         Place("Place the first lamp", 1, Kind.Lamp),
         Place("Place the second lamp", 2, Kind.Lamp),
-        Wire("Battery plus to the first lamp", 0, 1),
-        Wire("First lamp to the second lamp", 4, 2),
-        Wire("Second lamp back to the battery – both glow dimly", 5, 3));
+        Draw("Battery plus to the first lamp", 0, 1),
+        Draw("First lamp to the second lamp", 4, 2),
+        Draw("Second lamp back to the battery – both glow dimly", 5, 3));
 
     [Fact]
     public void Level06_ParallelLamps() => Play(5,
         Place("Place the first lamp", 1, Kind.Lamp),
         Place("Place the second lamp", 2, Kind.Lamp),
-        Wire("Join the tops of the lamps", 0, 1),
-        Wire("Join the top wire to the second lamp", 1, 2),
-        Wire("Join the bottoms of the lamps", 4, 5),
-        Wire("Bottom wire back to the battery – both shine fully", 3, 4));
+        Draw("Battery plus to the first lamp", 0, 1),
+        Draw("Continue the top wire to the second lamp", 1, 2),
+        Draw("Battery minus along the bottom to the second lamp", 3, 5),
+        Draw("Join the bottom of the first lamp – both shine fully", 4, 5));
 
     [Fact]
     public void Level07_TwoBatteries() => Play(6,
@@ -186,11 +189,21 @@ public class PlaythroughTests
     {
         var series = Levels.All[4]();
         foreach (var s in new[] { 1, 2 }) series.Slots[s].Part = new Part(Kind.Lamp);
-        series.Wires.AddRange(new[] { new Wire(0, 1), new Wire(4, 2), new Wire(5, 3) });
+        foreach (var (a, b) in new[] { (0, 1), (4, 2), (5, 3) }) series.ToggleWire(a, b);
         var parallel = Levels.All[5]();
         foreach (var s in new[] { 1, 2 }) parallel.Slots[s].Part = new Part(Kind.Lamp);
-        parallel.Wires.AddRange(new[] { new Wire(0, 1), new Wire(1, 2), new Wire(3, 4), new Wire(4, 5) });
+        foreach (var (a, b) in new[] { (0, 1), (1, 2), (3, 5), (4, 5) }) parallel.ToggleWire(a, b);
         Assert.True(Sim.Run(series).Lux < Sim.Run(parallel).Lux / 2);
+    }
+
+    [Fact]
+    public void WireAcrossIntermediateDot_ConnectsIt()
+    {
+        var lv = Levels.All[11]();
+        lv.ToggleWire(0, 2);
+        Assert.Equal(2, lv.Wires.Count);
+        lv.ToggleWire(0, 2);
+        Assert.Empty(lv.Wires);
     }
 
     [Fact]
